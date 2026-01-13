@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <title>Барааны мэдээлэл</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="product-page">
+    <div id="detail" class="product-left"></div>
+    <div id="contactSide" class="product-right"></div>
+    <div class="social-actions">
+  <a id="messengerBtn" target="_blank">💬 Messenger</a>
+  <a id="whatsappBtn" target="_blank">📱 WhatsApp</a>
+</div>
+
+  </div>
+
+<script src="data.js"></script>
+<script src="script.js"></script>
+  <script>
+    const id = new URLSearchParams(location.search).get("id");
+    const product = products.find(p => p.id == id);
+
+    document.getElementById("detail").innerHTML = `
+      <img src="${product.image}" class="product-img">
+      <h2>${product.name}</h2>
+      <p class="price">${product.price}</p>
+      <p class="negotiable">💬 Үнэ хэлэлцэх боломжтой</p>
+      <p>${product.desc}</p>
+    `;
+
+    document.getElementById("contactSide").innerHTML = `
+      <div class="contact-box">
+        <h3>📌 Холбоо барих</h3>
+        <p>📍 Байршил: ${product.location || "Мэдээлэл алга"}</p>
+        <p>📞 Утас: ${product.phone || "Мэдээлэл алга"}</p>
+
+        <textarea placeholder="Зурвас бичих..."></textarea>
+
+        <div class="actions">
+          <a href="tel:${product.phone}">📞 Залгах</a>
+          <button>💬 Message</button>
+        </div>
+      </div>
+    `;
+  </script>
+
+</body>
+
+</body>
+</html>
